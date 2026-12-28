@@ -22,12 +22,13 @@ color_orange = "#FF9500"
 color_white = "white"
 
 window = tkinter.Tk()
-window.title("電卓")
+window.title("Calculator")
 window.resizable(False, False)
 
 frame = tkinter.Frame(window)
+
 label = tkinter.Label(frame, text="0", font=("Arial", 45), background=color_black,
-                      foreground=color_white, anchor="e")
+                      foreground=color_white, anchor="e", width=column_count)
 
 label.grid(row=0, column=0, columnspan=column_count, sticky="we")
 
@@ -47,7 +48,39 @@ for row in range(row_count):
 
 frame.pack()
 
+A = "0"
+operator = None
+B = None
+
+#クリア機能
+def clear_all():
+    global A, B, operator
+    A = "0"
+    operator = None
+    B = None
+    label["text"] = "0"
+
 def button_clicked(value):
-    pass
+    global right_symbols, top_symbols, label, A, B, operator
+
+    if value in right_symbols:
+        pass
+    elif value in top_symbols:
+        if value == "AC":
+            clear_all()
+        elif value == "←":
+            pass
+        elif value =="%":
+            pass
+    else:
+        if value == ".":
+            if value not in label["text"]:
+                label["text"] += value
+        elif value in "0123456789":
+            if label["text"] == "0":    #0であれば上書き
+                label["text"] = value
+            else:
+                label["text"] += value  #0以外であれば続き
+
 
 window.mainloop()
