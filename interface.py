@@ -2,7 +2,7 @@ import tkinter
 
 #ボタンを定義する
 button_values = [
-    ["←", "AC", "%", "÷"],
+    ["C", "AC", "%", "÷"],
     ["7", "8", "9", "x"],
     ["4", "5", "6", "-"],
     ["1", "2", "3", "+"],
@@ -10,7 +10,7 @@ button_values = [
 ]
 
 right_symbols = ["+", "-", "x", "÷", "="]
-top_symbols = ["←", "AC", "%"]
+top_symbols = ["C", "AC", "%"]
 
 row_count = len(button_values) #5
 column_count = len(button_values[0]) #4
@@ -32,6 +32,7 @@ label = tkinter.Label(frame, text="0", font=("Arial", 45), background=color_blac
 
 label.grid(row=0, column=0, columnspan=column_count, sticky="we")
 
+#ボタンレイアウト
 for row in range(row_count):
     for column in range(column_count):
         value = button_values[row][column]
@@ -60,6 +61,12 @@ def clear_all():
     B = None
     label["text"] = "0"
 
+def remove_zero_decimal(num):
+    if num % 1 == 0:
+        num = int(num)
+    return str(num)
+
+#ボタンを押した際の処理
 def button_clicked(value):
     global right_symbols, top_symbols, label, A, B, operator
 
@@ -68,10 +75,14 @@ def button_clicked(value):
     elif value in top_symbols:
         if value == "AC":
             clear_all()
-        elif value == "←":
-            pass
+        elif value == "C":
+            if len(label["text"]) > 1:
+                label["text"] = label["text"][:-1]
+            else:
+                label["text"] = "0"
         elif value =="%":
-            pass
+            result = float(label["text"]) * 100
+            label["text"] = remove_zero_decimal(result)
     else:
         if value == ".":
             if value not in label["text"]:
@@ -81,6 +92,8 @@ def button_clicked(value):
                 label["text"] = value
             else:
                 label["text"] += value  #0以外であれば続き
-
+        elif value == "+/-":
+            result = float(label["text"]) * -1
+            label["text"] = remove_zero_decimal(result)
 
 window.mainloop()
